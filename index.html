@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بوابة الضمان | Sama Al-Zedhar</title>
+  <meta name="description" content="بوابة عرض شهادة الضمان والتحقق منها" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b31;
+      --card2:#0c162b;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#22c55e;
+      --accent2:#0ea5e9;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 80% -10%, rgba(14,165,233,.25), transparent 55%),
+        radial-gradient(1200px 600px at 10% -20%, rgba(34,197,94,.20), transparent 60%),
+        linear-gradient(180deg, var(--bg), #070b14 85%);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom: 18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand img{width:160px; height:auto}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:13px;
+      backdrop-filter: blur(6px);
+    }
+    .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--accent2),var(--accent))}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .brand img{width:150px}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(14,165,233,.10), rgba(34,197,94,.08));
+    }
+    .title{
+      margin:0;
+      font-size:18px;
+      line-height:1.35;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .pill{
+      display:inline-flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:4px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(0,0,0,.20);
+      border:1px solid var(--border);
+      min-width: 170px;
+    }
+    .pill b{font-size:13px}
+    .pill span{font-size:12px; color:var(--muted)}
+    .body{padding:16px}
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px){
+      .kv{grid-template-columns:1fr}
+    }
+    .k{
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid var(--border);
+    }
+    .k small{
+      display:block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .k div{
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 650;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 650;
+      font-size: 14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      transition: transform .08s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(14,165,233,.35), rgba(34,197,94,.35));
+      border-color: rgba(255,255,255,.20);
+    }
+    .btn svg{width:18px; height:18px}
+    .viewer{
+      height: 680px;
+      border-radius: 14px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.2);
+    }
+    .viewer iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      background:#111827;
+    }
+    .foot{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      opacity:.95;
+    }
+    .lang{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sep{opacity:.5; padding:0 6px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="SAMA Warranty Portal" />
+      </div>
+      <div class="badge" title="Verified Portal">
+        <span class="dot"></span>
+        <span>Verified Warranty Display</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: PDF Viewer -->
+      <div class="card">
+        <div class="hd">
+          <div>
+            <h1 class="title">شهادة الضمان</h1>
+            <p class="subtitle">
+              يعرض هذا الرابط شهادة الضمان الرسمية بصيغة PDF.
+              <span class="sep">•</span>
+              <span class="lang">EN: Official warranty certificate (PDF)</span>
+            </p>
+          </div>
+          <div class="pill">
+            <b>Warranty Certificate</b>
+            <span>PDF • 1 page</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="viewer">
+            <iframe src="warranty.pdf#view=FitH" title="Warranty PDF"></iframe>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="warranty.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3v10m0 0l4-4m-4 4L8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              تحميل الشهادة PDF
+            </a>
+            <button class="btn" onclick="window.print()">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9V4h12v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6 18h12v2H6v-2Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M6 14h12v4H6v-4Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M6 12H4a2 2 0 01-2-2V9a2 2 0 012-2h16a2 2 0 012 2v1a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              طباعة
+            </button>
+            <a class="btn" href="#verify">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              بيانات التحقق
+            </a>
+          </div>
+
+          <div class="foot">
+            *ملاحظة: هذه الصفحة مخصصة للعرض والتحقق من شهادة الضمان فقط.
+            لا يتم جمع أي بيانات من الزائر.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Details / Verification -->
+      <div class="card" id="verify">
+        <div class="hd">
+          <div>
+            <h2 class="title">بيانات التحقق</h2>
+            <p class="subtitle">
+              هذه البيانات مأخوذة من شهادة الضمان لسهولة المطابقة.
+              <span class="sep">•</span>
+              <span class="lang">EN: Key details for matching</span>
+            </p>
+          </div>
+          <div class="pill">
+            <b>Status</b>
+            <span>Displayed</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kv">
+            <div class="k">
+              <small>الشركة</small>
+              <div>Sama Alzidhar For Contracting Company</div>
+            </div>
+            <div class="k">
+              <small>Subject</small>
+              <div>Warranty Certificate</div>
+            </div>
+            <div class="k">
+              <small>التاريخ</small>
+              <div>15/07/2025</div>
+            </div>
+            <div class="k">
+              <small>رقم الطلب</small>
+              <div>10291973</div>
+            </div>
+            <div class="k">
+              <small>Unified Number</small>
+              <div>7001607485</div>
+            </div>
+            <div class="k">
+              <small>رقم المشترك</small>
+              <div>246104</div>
+            </div>
+            <div class="k">
+              <small>C.R</small>
+              <div>4030288443</div>
+            </div>
+            <div class="k">
+              <small>Phone</small>
+              <div>0122881297</div>
+            </div>
+          </div>
+
+          <div class="k" style="margin-top:10px">
+            <small>محتوى الضمان (مختصر)</small>
+            <div style="font-weight:600; color:var(--text); line-height:1.7">
+              ضمان أعمال <span style="color:var(--accent2)">Aluminum windows</span> لمدة <span style="color:var(--accent)">10 سنوات</span>
+              ضد عيوب التصنيع أو عيوب التنفيذ، بعد اكتمال DLP.
+            </div>
+          </div>
+
+          <div class="foot">
+            إذا احتجت تعديل الشعار/الألوان/إضافة رقم تسلسلي أو صفحة “تحقق برقم الطلب”،
+            يمكن تحديث القالب بسهولة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
